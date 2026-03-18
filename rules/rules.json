@@ -1,0 +1,58 @@
+{
+  "name": "subscription_created",
+  "topic": "billing.subscription.events",
+  "emit": {
+    "mode": "immediate",
+    "waitMs": null
+  },
+  "fixtures": [
+    {
+      "account_id": 1234,
+      "price": 10.1
+    },
+    {
+      "account_id": 123245,
+      "price": 10.75
+    },
+    {
+      "account_id": 9780,
+      "price": 11.0
+    }
+  ],
+  "key": {
+    "name": "account_id",
+    "type": "int",
+    "kind": "fixture"
+  },
+  "payload": [
+    {
+      "name": "account_id",
+      "type": "int",
+      "required": true,
+      "kind": "fixture"
+    },
+    {
+      "name": "price",
+      "type": "float",
+      "required": true,
+      "kind": "fixture"
+    },
+    {
+      "name": "account_name",
+      "type": "string",
+      "required": false,
+      "kind": "random_string"
+    }
+  ],
+  "mutations": [
+    {
+      "type": "duplicate_event",
+      "probability": 0.2
+    },
+    {
+      "type": "remove_field",
+      "field": "account_name",
+      "probability": 0.1
+    }
+  ]
+}
